@@ -1,0 +1,94 @@
+\appendix
+\section{Additional Figures}\label{a:figures}
+
+\subsection{Cross-sectional relationships}
+
+Figure \ref{fig:scatterxg} plots next-day returns against expected-goal differential for the 2017--2025 match-linked sample. The fitted relationship is modestly positive, consistent with the regression evidence in the main text.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{scatter_ret_xg.pdf}
+\caption{Next-Day Returns and Expected-Goal Differential}
+\label{fig:scatterxg}
+\end{figure}
+
+Figure \ref{fig:scattergd} plots next-day returns against realized goal difference. The fitted relationship is flatter, consistent with the finding that raw scorelines contain less explanatory power once richer performance measures are used.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{scatter_ret_gd.pdf}
+\caption{Next-Day Returns and Goal Difference}
+\label{fig:scattergd}
+\end{figure}
+
+Figure \ref{fig:scattersurp} plots returns against bookmaker surprise. The relationship is weak, in line with the main horse-race specifications.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{scatter_ret_surprise.pdf}
+\caption{Next-Day Returns and Bookmaker Surprise}
+\label{fig:scattersurp}
+\end{figure}
+
+\subsection{Distributional and time-series context}
+
+Figure \ref{fig:histret} shows the distribution of daily returns. As is typical for equity-return data, returns are centered near zero but exhibit fat tails and occasional extreme observations.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{hist_ret.pdf}
+\caption{Distribution of Daily Returns}
+\label{fig:histret}
+\end{figure}
+
+Figure \ref{fig:priceseries} provides a time-series view of Manchester United's stock-price index over the sample period.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{price_series.pdf}
+\caption{Manchester United Stock Price Index}
+\label{fig:priceseries}
+\end{figure}
+
+\section{Additional Validation Results}\label{a:validation}
+
+\subsection{Newey--West specification}
+
+Table \ref{tab:newey} reports the preferred decomposition model estimated with Newey--West standard errors. The coefficient on expected-goal differential remains positive and statistically significant, while the scoreline residual remains insignificant.
+
+\input{table_newey.tex}
+
+\subsection{Placebo timing test}
+
+Table \ref{tab:placebo} reports a placebo regression using a future match-day indicator. The placebo coefficient is insignificant, suggesting that returns do not move mechanically around the football calendar absent new information.
+
+\input{table_placebo.tex}
+
+\subsection{Leakage and delayed-drift test}
+
+Table \ref{tab:leakage} reports regressions of future returns on current football-performance variables. Neither expected-goal differential nor the scoreline residual predicts later returns, supporting the interpretation that the market reaction is concentrated in the first post-match trading day.
+
+\input{table_leakage.tex}
+
+\subsection{VAR and Granger-style direction test}
+
+A simple VAR estimated on the 2017+ sample with expected-goals data yields no evidence that expected-goal differential Granger-causes stock returns or that prior stock returns Granger-cause expected-goal differential. These tests should be interpreted cautiously given the modest sample size, but they provide no support for a reverse-direction story.
+
+\section{Supplemental Diagnostics}\label{a:diagnostics}
+
+\subsection{Correlation structure}
+
+In the match-linked 2017--2025 sample, returns are positively correlated with expected-goal differential, while the correlations with raw goal difference and bookmaker surprise are weaker. The scoreline residual is close to uncorrelated with returns. This pattern is consistent with the main regression evidence.
+
+\subsection{Variable definitions}
+
+\begin{itemize}
+\item \(ret_t\): daily log stock return.
+\item \(match\_day_t\): indicator for the first trading day after a Manchester United match.
+\item \(gd_t\): realized goal difference.
+\item \(xg\_diff_t\): expected goals for minus expected goals against.
+\item \(perf\_gap_t = gd_t - xg\_diff_t\): scoreline residual.
+\item \(surprise_t\): realized points minus bookmaker-implied expected points.
+\item \(news_t\): indicator for major firm-specific corporate-news events.
+\item \(park\_vol_t\): Parkinson range-based volatility estimator.
+\end{itemize}

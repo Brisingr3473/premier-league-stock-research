@@ -1,0 +1,27 @@
+\begin{table}[htbp]\centering
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\caption{Robustness Checks}
+\begin{tabular}{l*{3}{c}}
+\toprule
+          &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}\\
+          &\multicolumn{1}{c}{No News}&\multicolumn{1}{c}{Winsorized}&\multicolumn{1}{c}{Exclude COVID}\\
+\midrule
+xg\_diff   &   0.0026\sym{**} &   0.0026\sym{***}&   0.0030\sym{***}\\
+          & (0.0010)         & (0.0010)         & (0.0011)         \\
+\addlinespace
+perf\_gap  &   0.0005         &   0.0007         &   0.0008         \\
+          & (0.0006)         & (0.0006)         & (0.0006)         \\
+\addlinespace
+ret\_lag   &   0.0734         &   0.0583         &   0.0844         \\
+          & (0.0833)         & (0.0722)         & (0.0883)         \\
+\addlinespace
+ln\_volume &   0.0014         &   0.0011         &   0.0011         \\
+          & (0.0012)         & (0.0010)         & (0.0011)         \\
+\midrule
+Observations& 269.0000         & 274.0000         & 248.0000         \\
+R-squared &   0.0304         &   0.0296         &   0.0404         \\
+\bottomrule
+\multicolumn{4}{l}{\footnotesize Standard errors in parentheses}\\
+\multicolumn{4}{l}{\footnotesize \sym{*} \(p<0.10\), \sym{**} \(p<0.05\), \sym{***} \(p<0.01\)}\\
+\end{tabular}
+\end{table}

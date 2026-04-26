@@ -1,0 +1,27 @@
+\begin{table}[htbp]\centering
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\caption{Benchmark Return Regressions}
+\begin{tabular}{l*{3}{c}}
+\toprule
+          &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}\\
+          &\multicolumn{1}{c}{Match Day}&\multicolumn{1}{c}{News Day}&\multicolumn{1}{c}{Combined}\\
+\midrule
+match\_day &  -0.0014         &                  &  -0.0013         \\
+          & (0.0010)         &                  & (0.0010)         \\
+\addlinespace
+news      &                  &   0.0045         &   0.0040         \\
+          &                  & (0.0034)         & (0.0034)         \\
+\addlinespace
+ret\_lag   &                  &                  &  -0.0231         \\
+          &                  &                  & (0.0362)         \\
+\addlinespace
+ln\_volume &                  &                  &   0.0005         \\
+          &                  &                  & (0.0004)         \\
+\midrule
+Observations&3217.0000         &3217.0000         &3216.0000         \\
+R-squared &   0.0005         &   0.0013         &   0.0032         \\
+\bottomrule
+\multicolumn{4}{l}{\footnotesize Standard errors in parentheses}\\
+\multicolumn{4}{l}{\footnotesize \sym{*} \(p<0.10\), \sym{**} \(p<0.05\), \sym{***} \(p<0.01\)}\\
+\end{tabular}
+\end{table}

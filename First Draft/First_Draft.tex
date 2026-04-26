@@ -1,0 +1,308 @@
+\documentclass[letterpaper,11pt,leqno]{article}
+\usepackage{paper}
+\bibliographystyle{paper}
+
+\usepackage{float}
+
+\hypersetup{pdftitle={Do Football Matches Move Markets? Evidence from Manchester United}}
+
+\newcommand{\bib}{references.bib}
+
+\begin{document}
+
+\title{Do Football Matches Move Markets? \\ Evidence from Manchester United}
+
+\author{Tarush Mayani \\ Grinnell College
+\thanks{Author: mayanita@grinnell.edu. I thank my instructor and classmates for helpful comments and suggestions.}}
+
+\date{April 2026}
+
+\begin{titlepage}
+\maketitle
+
+\begin{abstract}
+This paper studies whether publicly observed sporting events contain information that is incorporated into financial markets. Using Manchester United, the only currently listed English Premier League club, we combine daily stock-market data from 2012--2025 with match-level outcomes, bookmaker expectations, manually coded corporate-news events, and expected-goals (\(xG\)) measures. We first test whether generic match-linked trading days move returns. We then examine whether market reactions depend on realized scorelines, betting-market surprise, or underlying performance quality. We find little evidence that match-linked trading days generate abnormal returns on average. By contrast, corporate-news days are associated with higher returns and substantially greater volatility. Within the subsample of match-linked trading days for which expected-goals data are available, next-day returns are positively related to expected-goal differential, while raw goal difference and bookmaker surprise are not. Decomposing realized scorelines into an underlying performance component and a residual over- or under-performance component, we find that returns respond to the former but not the latter. Local projection estimates indicate that the response is concentrated in the first post-match trading day and does not persist over subsequent days. The evidence suggests that investors price underlying performance quality rather than scoreline noise.
+\end{abstract}
+
+\vspace{0.5 in}
+
+\textbf{JEL:} G14, G12, Z20
+
+\vspace{0.1 in}
+
+\textbf{Keywords:} sports finance, market efficiency, event study, football, expected goals
+
+\end{titlepage}
+
+\section{Introduction}\label{s:introduction}
+
+Financial markets continuously process new information relevant to future cash flows, risk, and valuation. Most empirical work studies conventional information releases such as earnings announcements, mergers, macroeconomic data, or monetary-policy decisions. Yet investors are also exposed to highly visible public events originating outside the standard corporate sphere. Professional sport provides a useful setting in which to study such unconventional information shocks. Match outcomes occur at predetermined times, are observed simultaneously by large audiences, and generate immediate narratives about quality, leadership, momentum, and future prospects. For publicly traded clubs, these events may plausibly affect expectations regarding revenues, brand strength, qualification probabilities, and long-run commercial value.
+
+Football is especially well suited to this question. It is the world's most followed sport, and the English Premier League is widely regarded as the most commercially important domestic football competition. Premier League clubs operate in an environment of large broadcasting contracts, global sponsorship markets, international fan bases, and intense media attention \citep{DobsonGoddard2001}. Among these clubs, Manchester United is a particularly informative case. It is the only currently listed Premier League club, one of the most recognizable global sports brands, and has traded publicly for more than a decade. Its prominence, event-rich schedule, and substantial commercial footprint make it a natural laboratory for studying whether sporting information is incorporated into equity prices.
+
+A naive hypothesis would predict that wins raise the stock price and losses reduce it. However, financial markets should respond not to outcomes mechanically, but to the information contained in those outcomes. A narrow victory over a weak opponent may reveal little new information, while a dominant underlying performance or an unexpectedly poor display may alter beliefs about team quality, managerial effectiveness, qualification chances, or future revenues. If markets are even moderately efficient, investors should react more strongly to informative signals than to noisy scorelines.
+
+This paper studies three related questions. First, do football matches generate abnormal next-day returns in Manchester United stock? Second, conditional on a match taking place, which dimensions of sporting information matter most: realized scorelines, surprise relative to bookmaker expectations, or underlying performance quality measured by expected goals (\(xG\))? Third, how quickly is any information incorporated into prices?
+
+To answer these questions, we combine daily stock-market data for Manchester United from 2012--2025 with match-level football outcomes, bookmaker expectations, manually coded corporate-news events, and expected-goals measures. Expected goals are designed to capture the quality of chances created and conceded rather than realized finishing outcomes, and have become a standard measure of underlying football performance \citep{Rathke2017,Spearman2018}. Empirically, we first estimate benchmark regressions comparing match-linked trading days with ordinary trading days. We then estimate cross-sectional return models within the match sample that compare alternative football-information measures. Finally, we employ local projections to trace the dynamic adjustment of stock returns over subsequent trading days.
+
+The results are clear. We find little evidence that match-linked trading days systematically generate abnormal returns on average. By contrast, corporate-news days are associated with larger returns and substantially higher volatility. Within the 2017--2025 subsample for which expected-goals data are available, next-day returns are positively related to expected-goal differential, while realized goal difference and bookmaker surprise are not. When realized scorelines are decomposed into an underlying performance component and a residual over- or under-performance component, returns respond to the former but not the latter. Local projection estimates indicate that the response is concentrated in the next trading day and does not persist thereafter.
+
+This paper contributes to two related literatures. First, it revisits the sports-finance literature, which has traditionally focused on wins, losses, and sentiment, by incorporating richer modern measures of on-field performance. Second, it contributes to broader work on market efficiency by showing that investors appear to distinguish between persistent signals and transitory noise even when the originating event lies outside conventional corporate disclosures.
+
+The remainder of the paper proceeds as follows. Section \ref{s:lit} reviews the related literature. Section \ref{s:data} describes the data and variable construction. Section \ref{s:empirical} outlines the empirical framework. Section \ref{s:results} presents the main findings. Section \ref{s:discussion} discusses the interpretation and limitations of the results. Section \ref{s:conclusion} concludes.
+
+\section{Literature Review}\label{s:lit}
+
+This paper relates to three connected strands of literature: financial-market responses to public information, stock-market reactions to sporting outcomes, and modern football analytics.
+
+\paragraph{Information efficiency and public signals}
+A central implication of semi-strong market efficiency is that publicly available information should be rapidly incorporated into asset prices. Most empirical studies examine conventional events such as earnings announcements, mergers, macroeconomic releases, or policy surprises. Sporting outcomes provide a useful complementary setting because they are precisely timed, widely observed, and economically salient. They therefore offer a clean environment for testing whether markets process unconventional public information.
+
+\paragraph{Sports outcomes and stock prices}
+A growing literature studies whether sporting results influence financial markets. At the aggregate level, \citep{EdmansGarciaNorli2007} show that losses by national football teams are associated with negative next-day stock returns, consistent with mood or sentiment channels. At the firm level, studies of listed football clubs find that match outcomes, tournament qualification, and unexpected losses can affect share prices, though estimates vary across clubs and settings. \citep{castellani2015} emphasize the importance of expectations in determining abnormal returns around soccer matches.
+
+While this literature establishes that sporting events may matter financially, much of it relies on coarse outcome measures such as wins, losses, draws, or raw goal difference. These variables may obscure the true informational content of a match. A team may win despite being outplayed or lose despite generating superior chances. If investors care about persistent fundamentals rather than transitory luck, outcome-based measures may be incomplete.
+
+\paragraph{Betting markets and expectations}
+A related literature studies the efficiency of football betting markets and the informational role of bookmaker odds. Contributions such as \citep{DixonColes1997} show that betting prices embed substantial information about relative strength, home advantage, and other pre-match factors. In this paper, bookmaker-based surprise provides a measure of whether realized results were stronger or weaker than expected ex ante.
+
+\paragraph{Expected goals and performance quality}
+Modern football analytics increasingly emphasizes expected goals (\(xG\)) as a measure of chance quality rather than realized finishing outcomes. Expected-goals models estimate the probability that a shot results in a goal using characteristics such as location, angle, shot type, and game context. Studies such as \citep{Rathke2017} and \citep{Spearman2018} argue that \(xG\)-based metrics often provide a more stable indicator of underlying team performance than raw scorelines, especially over short horizons.
+
+Despite the rapid adoption of \(xG\) in forecasting and performance analysis, its use in the sports-finance literature remains limited.
+
+\paragraph{Contribution of this paper}
+This paper contributes in three ways. First, it jointly compares several candidate information channels: match occurrence, realized goal difference, bookmaker surprise, and expected-goal differential. Second, it decomposes scorelines into an underlying performance component and a residual component, allowing a direct test of whether investors price process or luck. Third, it studies timing through local projections, distinguishing immediate incorporation from delayed drift.
+
+\section{Data}\label{s:data}
+
+\subsection{Data sources, sample, and unit of observation}
+
+The empirical analysis combines several data sources at the daily frequency. Daily equity-market data for Manchester United plc are obtained from \citep{investing_data} and span August 2012 through May 2025. These data include opening and closing prices, intraday highs and lows, trading volume, and reported daily percentage changes. Match-level football data are drawn from the Club Football Match Data repository \citep{football_data} and supplemented with expected-goals measures compiled from publicly available football statistics sources \citep{FBrefEPL,Opta}. A manually constructed set of firm-specific event indicators identifies major corporate-news days, including earnings-related announcements, dividend actions, ownership developments, managerial changes, and other salient non-match events.
+
+The unit of observation in the merged dataset is the trading day. Football matches are linked to the first subsequent trading day, representing the first opportunity for investors to react in public markets. This timing convention is important because many matches occur outside U.S. trading hours or on weekends when equity markets are closed.
+
+The final sample contains 3,217 trading-day observations. Of these, 453 are match-linked trading days. Expected-goals variables are available from 2017 onward, leaving 274 observations for specifications requiring \(xG\)-based measures.
+
+\input{table_sample_composition.tex}
+
+\subsection{Data cleaning and variable construction}
+
+Price and volume fields were converted to numeric form, with trading volume standardized across reported units. Dates were harmonized across sources and converted into a common calendar format.
+
+Fixtures played Monday through Thursday were linked to the next trading day. Friday, Saturday, and Sunday fixtures were linked to Monday. When multiple matches mapped into the same trading day, football information was consolidated to preserve one observation per trading day.
+
+The primary dependent variable is the daily log return:
+\begin{equation}
+r_t = \ln(P_t) - \ln(P_{t-1}).
+\end{equation}
+
+Key explanatory variables include a match-day indicator, realized goal difference (\(gd_t\)), bookmaker surprise, expected-goal differential (\(xg\_diff_t\)), and the scoreline residual:
+\begin{equation}
+perf\_gap_t = gd_t - xg\_diff_t.
+\end{equation}
+
+Positive values of \(perf\_gap_t\) indicate that the realized scoreline exceeded what chance quality would predict.
+
+Control variables include lagged returns, log trading volume, and the corporate-news indicator. For descriptive volatility comparisons, we also compute the Parkinson range-based estimator using daily highs and lows.
+
+\input{table_summary_stats.tex}
+
+\subsection{Descriptive patterns and limitations}
+
+Daily returns are stationary and exhibit little short-run autocorrelation, consistent with standard equity-return data. Large return movements are concentrated more heavily around salient firm-specific news than around football fixtures. Corporate-news days also display substantially higher volatility than ordinary days.
+
+These facts suggest that generic football events are unlikely to dominate stock-price dynamics. If football matters, it is more likely through the informational content of specific performances.
+
+The principal limitation is that expected-goals coverage begins only in 2017, reducing the sample available for \(xG\)-based specifications. To address this issue, comparisons between expected goals, realized scorelines, and bookmaker surprise are conducted within a common subsample.
+
+\section{Empirical Framework}\label{s:empirical}
+
+\subsection{Overview}
+
+The empirical strategy uses three complementary model classes. First, benchmark regressions test whether match-linked trading days differ systematically from ordinary days. Second, cross-sectional match-day regressions identify which dimensions of football information are associated with next-day returns. Third, local projections serve as the main dynamic model, tracing how quickly markets incorporate match information over subsequent trading days.
+
+This structure is motivated by the nature of the research question. Static regressions are useful for identifying which variables matter on average, but they cannot distinguish immediate incorporation from delayed adjustment or reversal. Because market efficiency is fundamentally about timing as well as magnitude, the dynamic response is central to the analysis.
+
+\subsection{Benchmark specifications}
+
+We begin with full-sample regressions of the form:
+\begin{equation}
+r_t = \alpha + \beta_1 MatchDay_t + \beta_2 News_t + \gamma X_t + \varepsilon_t,
+\end{equation}
+where \(X_t\) includes lagged returns and log trading volume.
+
+These regressions test whether football events generate unconditional abnormal returns and whether corporate-news days exhibit distinct return behavior.
+
+\subsection{Match-day information regressions}
+
+Restricting attention to match-linked trading days, we estimate:
+\begin{equation}
+r_t = \alpha + \beta_1 xg\_diff_t + \beta_2 perf\_gap_t + \gamma X_t + \varepsilon_t.
+\end{equation}
+
+Because
+\begin{equation}
+gd_t = xg\_diff_t + perf\_gap_t,
+\end{equation}
+this specification decomposes realized scorelines into an underlying performance component and a residual component.
+
+For comparison, we also estimate horse-race specifications using raw goal difference and bookmaker surprise:
+\begin{equation}
+r_t = \alpha + \delta_1 gd_t + \delta_2 surprise_t + \gamma X_t + \varepsilon_t.
+\end{equation}
+
+These models are informative about cross-sectional associations, but by construction they remain static.
+
+\subsection{Main model: local projections}
+
+To study dynamic adjustment, we estimate local projections:
+\begin{equation}
+r_{t+h} = \alpha_h + \theta_h z_t + \Gamma_h X_t + u_{t+h},
+\end{equation}
+for horizons \(h=0,1,\ldots,5\), where \(z_t\) is either expected-goal differential or the scoreline residual.
+
+The sequence \(\theta_h\) traces the impulse-response path of returns following a match-related information shock. If prices are efficient, one would expect a response concentrated at \(h=0\) with little subsequent drift. Delayed positive responses would suggest gradual incorporation, while reversals would suggest temporary overreaction.
+
+Local projections are chosen for several reasons. First, they are robust to model misspecification relative to tightly parameterized vector autoregressions. Second, they are well suited to discrete externally timed events such as football matches. Third, they permit direct estimation of horizon-specific responses without imposing strong dynamic restrictions.
+
+\subsection{Limitations of the dynamic approach}
+
+The local-projection framework is not without limitations. The match-linked sample is modest in size, particularly once expected-goals data are required, which reduces precision at longer horizons. In addition, local projections identify predictive responses rather than structural causal effects. They therefore speak most directly to timing and information incorporation rather than deep behavioral mechanisms.
+
+Nevertheless, for the present setting, local projections provide a transparent and flexible framework for evaluating whether markets respond immediately or gradually to sporting information.
+
+\subsection{Inference}
+
+All regressions are estimated using heteroskedasticity-robust standard errors. Additional robustness checks use Newey--West standard errors, placebo timing tests, and subsample analyses.
+
+\section{Results}\label{s:results}
+
+\subsection{Benchmark evidence}
+
+We begin by testing whether match-linked trading days differ systematically from ordinary trading days in the full 2012--2025 sample. Table \ref{tab:benchmark} reports these benchmark regressions. Across specifications, the coefficient on the match-day indicator is small, negative, and statistically insignificant. Mean-comparison tests lead to the same conclusion: average returns on match-linked trading days are not distinguishable from returns on non-match days.
+
+This finding is informative because it rejects the simplest version of the hypothesis that football fixtures mechanically move prices. The mere occurrence of a match does not appear sufficient to generate abnormal next-day returns.
+
+By contrast, non-sporting corporate events are materially more important elsewhere in the sample. Trading days associated with major firm-specific news exhibit larger average returns and substantially higher volatility than ordinary days. Thus, while Manchester United is a football club, its stock behaves primarily like an equity whose largest price movements are tied to conventional corporate information rather than routine sporting events.
+
+\input{table_benchmark.tex}
+
+\subsection{Main model: pricing underlying performance}
+
+The central analysis focuses on the 2017--2025 match-linked subsample for which expected-goals data are available. Table \ref{tab:static} reports the main specifications.
+
+Column (1) estimates a parsimonious model using expected-goal differential alone. The coefficient on \(xg\_diff_t\) is positive and statistically significant. Column (2) adds lagged returns and trading volume controls, with little change in magnitude or significance. These estimates imply that stronger underlying performances are followed by higher next-day stock returns.
+
+Column (3) presents the preferred specification:
+\begin{equation}
+r_t = \alpha + \beta_1 xg\_diff_t + \beta_2 perf\_gap_t + \gamma X_t + \varepsilon_t.
+\end{equation}
+
+This model treats realized scorelines as the sum of two components:
+\begin{equation}
+gd_t = xg\_diff_t + perf\_gap_t,
+\end{equation}
+where \(xg\_diff_t\) captures underlying chance quality and \(perf\_gap_t\) captures over- or under-performance relative to those chances.
+
+The results strongly favor the process-based interpretation. The coefficient on expected-goal differential remains positive and statistically significant, while the coefficient on the residual scoreline component is economically small and statistically insignificant. Quantitatively, a one-unit increase in \(xg\_diff_t\) is associated with roughly a 0.27 percentage point increase in next-day returns in the preferred model. Quantitatively, a one-unit increase in \(xg\_diff_t\) is associated with roughly a 0.27 percentage point increase in next-day returns. Given that average daily returns are close to zero, this represents an economically meaningful response.
+
+Columns (4) and (5) provide horse-race specifications including raw goal difference and bookmaker surprise. Neither variable enters significantly once expected-goal differential is included. The information content of traditional scoreline measures appears subsumed by richer indicators of underlying match quality.
+
+Taken together, these estimates suggest that investors respond less to the final score itself than to what the match revealed about underlying team performance.
+
+\input{table_static_models.tex}
+
+\subsection{Dynamic adjustment: local projections}
+
+The preferred static model identifies which football-performance variables matter for returns, but it does not by itself show how quickly prices adjust. To study timing, Figures \ref{fig:lpxg} and \ref{fig:lpresid} report local projection estimates for horizons \(h=0,\ldots,5\).
+
+Figure \ref{fig:lpxg} traces the response of future returns to an expected-goal shock. The estimated effect is positive on the first post-match trading day (\(h=0\)) and close to zero thereafter. Later-horizon coefficients are statistically weak and fluctuate around zero. This pattern is consistent with rapid incorporation of information rather than slow-moving post-event drift.
+
+Figure \ref{fig:lpresid} performs the same exercise for the scoreline residual. Coefficients remain near zero at all horizons, with no evidence of delayed response or reversal. Investors appear not to systematically price this residual component.
+
+These dynamic estimates are economically important because they reinforce the interpretation of semi-strong efficiency. Once informative football news arrives, the market reaction occurs quickly and does not continue gradually over the following week.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{lp_xg_irf.pdf}
+\caption{Local Projection Response to Expected-Goal Shock}
+\label{fig:lpxg}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{lp_perfgap_irf.pdf}
+\caption{Local Projection Response to Scoreline Residual Shock}
+\label{fig:lpresid}
+\end{figure}
+
+\subsection{Robustness checks}
+
+Table \ref{tab:robust} reports several specification checks designed to assess whether the main result is sensitive to sample construction or extreme observations.
+
+First, excluding the small number of match-linked trading days that overlap with major corporate-news events leaves the coefficient on expected-goal differential positive and statistically significant. Second, winsorizing returns at the tails to reduce the influence of outliers produces nearly identical conclusions. Third, removing the COVID disruption period also preserves the main result.
+
+Across all specifications, the coefficient on the scoreline residual remains statistically insignificant. The evidence that markets price underlying performance rather than noisy scoreline variation is therefore not driven by a handful of extreme observations, overlapping corporate announcements, or the unusual volatility of the pandemic period.
+
+\input{table_robustness_main.tex}
+
+Table \ref{tab:regime} reports a pre- and post-COVID split. While estimates in the smaller pre-2020 sample are imprecise, the post-COVID subsample continues to display a positive and significant coefficient on expected-goal differential. This may reflect improved dissemination of football analytics, greater investor attention, or simply stronger statistical power in the later sample.
+
+\input{table_regimes.tex}
+
+\subsection{Additional validation tests}
+
+Several further exercises support the baseline interpretation.
+
+Re-estimating the preferred model with Newey--West heteroskedasticity and autocorrelation consistent standard errors leaves the coefficient on expected-goal differential positive and statistically significant. Hence the result is not driven by mild serial dependence in returns.
+
+A placebo specification using a future match-day indicator yields no significant effect. This suggests that returns do not move mechanically around the football calendar absent new information.
+
+Likewise, regressions of future returns on current football-performance variables show no evidence of delayed continuation. The absence of drift is consistent with the local projection results and with relatively rapid price discovery.
+
+Finally, simple VAR-based direction tests provide no evidence that prior stock returns predict subsequent expected-goal performance. While not structural identification, this weakens concerns that the baseline relationship merely reflects reverse predictive dynamics.
+
+\subsection{Graphical evidence}
+
+The appendix scatterplots provide intuitive visual support for the regression estimates. The fitted relationship between returns and expected-goal differential is modestly positive, whereas the corresponding slopes for raw goal difference and bookmaker surprise are flatter. Such visual relationships are necessarily noisy in daily return data, but the contrast across variables is informative.
+
+Overall, the combined evidence points to a consistent conclusion: markets do not respond strongly to football matches in general, but they do appear to respond to informative measures of underlying performance quality when those measures contain news about future fundamentals.
+
+\section{Discussion}\label{s:discussion}
+
+The results suggest that not all football information is equally relevant for valuation. The absence of a systematic return effect on generic match-linked trading days indicates that the mere occurrence of a fixture is not sufficient to move prices. Instead, markets appear to respond selectively to information that is more closely tied to underlying performance quality. In this sense, the evidence is consistent with a semi-strong efficiency interpretation: publicly observable events matter when they contain incremental information about future fundamentals, not simply because they attract attention.
+
+Why might expected-goal performance matter for stock returns? One interpretation is that strong underlying play contains information about future sporting success. Better future league performance can influence broadcasting revenue, sponsorship income, prize money, Champions League qualification probabilities, and long-run brand value. Because expected-goals measures are often viewed as more predictive of future results than a single realized scoreline, they may rationally affect investor beliefs about future cash flows.
+
+A second interpretation is informational sophistication. Rather than reacting mechanically to wins and losses, at least some investors may process richer publicly available football metrics. This does not require every market participant to calculate expected goals directly. If a subset of informed traders interprets \(xG\)-based performance as a meaningful signal of future club quality, prices can adjust even when other investors focus primarily on the final score. More broadly, the findings suggest that modern analytics can enter financial prices when they contain useful forward-looking information.
+
+The insignificance of bookmaker surprise and raw goal difference is also revealing. Betting markets already aggregate much pre-match information, meaning many realized outcomes may be partially anticipated before kickoff. Likewise, football scorelines are inherently noisy: finishing variance, penalties, own goals, and other low-frequency events can materially affect results without necessarily changing beliefs about underlying team strength. Investors may therefore discount these coarse outcome measures relative to process-based indicators.
+
+At the same time, the paper has several limitations. The analysis focuses on a single club, one stock, and one institutional setting. Expected-goals data are available only from 2017 onward, restricting the longest specifications to a later subsample. Manchester United stock may also differ from larger and more liquid firms in ways that affect price discovery. In addition, the corporate-news indicator is manually coded and may not capture every economically relevant event with perfect precision. These considerations caution against over-generalizing the estimated magnitudes.
+
+Nevertheless, the setting remains uniquely informative. Manchester United is the only currently listed English Premier League club with a sufficiently long and liquid public trading history, making it a natural laboratory for studying whether sporting information enters equity prices. The club's global profile and heavy media coverage also make match information unusually salient.
+
+Several avenues for future research follow naturally. First, the analysis could be extended to other listed football clubs in Europe to test whether the results generalize across leagues, ownership structures, and investor bases. Second, higher-frequency intraday data could examine whether price discovery occurs immediately after the final whistle, at market open, or gradually through the trading session. Third, future work could study whether reactions vary by match importance, such as Champions League fixtures, title races, relegation battles, or managerial transitions. Finally, combining market data with measures of investor attention---such as search intensity, media coverage, or social-media activity---could help distinguish information effects from sentiment-driven trading.
+
+Overall, the broader implication is that financial markets may be more discerning than simple sports-finance narratives suggest. Investors do not appear to reward victories mechanically or punish defeats automatically. Instead, prices respond more strongly to signals that plausibly contain information about persistent quality and future performance.
+
+\section{Conclusion}\label{s:conclusion}
+
+This paper examines whether publicly observed football matches contain information that is incorporated into financial markets, using Manchester United as a case study. Combining stock-market data from 2012--2025 with match outcomes, bookmaker expectations, corporate-news events, and expected-goals measures, the analysis studies whether sporting events move prices and what type of football information matters most.
+
+Three findings emerge. First, match-linked trading days do not generate abnormal returns on average. Second, within the match-linked sample, next-day returns are positively related to expected-goal differential, while realized goal difference, bookmaker surprise, and residual scoreline variation are not. Third, dynamic estimates indicate that the response is concentrated in the first post-match trading day, with little evidence of delayed drift.
+
+Taken together, the results suggest that markets appear able to separate persistent information from transitory variation. Markets do not appear to reward victories mechanically or punish defeats automatically. Instead, prices respond more strongly to measures of underlying performance quality that may contain information about future fundamentals.
+
+More broadly, the paper illustrates how valuable information for financial markets can arise outside conventional corporate disclosures. Future research could extend the analysis to other listed clubs, cross-country settings, and higher-frequency intraday data.
+
+Overall, football matches do not move markets simply because they are football matches. They move markets when they reveal information.
+
+\bibliography{\bib}
+
+\clearpage
+\input{appendix_input.tex}
+
+\end{document}
